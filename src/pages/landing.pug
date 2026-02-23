@@ -11,8 +11,10 @@ include ../mixins/icons
 
   #lucky-draw
     .title
-      //- Pug loader currently does not handle webpack alias so we will use relative path here
-      include ../assets/images/title.svg
+      #title-default
+        //- Pug loader currently does not handle webpack alias so we will use relative path here
+        include ../assets/images/title.svg
+      img#title-image.title__custom-logo(style="display:none" alt="自訂標誌")
 
     .slot
       .slot__outer
@@ -23,28 +25,38 @@ include ../mixins/icons
       #sunburst.sunburst
         img(src="~@images/sunburst.svg" alt="sunburst")
 
-    button#draw-button.solid-button Draw
+    button#draw-button.solid-button 抽獎
 
   #settings.settings
     #settings-panel.settings__panel
       div.settings__panel__group
-        h1.settings__title Settings
+        h1.settings__title 設定
         div.input-group
-          label.input-label(for="name-list") Name List
-          textarea.input-field.input-field--textarea(rows="8" placeholder="Separate each name by line break" id="name-list")
+          label.input-label 自訂標誌
+          div.logo-upload
+            div#logo-preview-wrapper.logo-upload__preview(style="display:none")
+              img#logo-preview(alt="標誌預覽")
+            div.logo-upload__actions
+              label.solid-button.solid-button--small(for="logo-input") 上傳圖片
+              input#logo-input(type="file" accept="image/*" style="display:none")
+            button#logo-remove.solid-button.solid-button--danger.solid-button--small(type="button" style="display:none") 移除標誌
+
+        div.input-group
+          label.input-label(for="name-list") 名單
+          textarea.input-field.input-field--textarea(rows="8" placeholder="每行輸入一個名字" id="name-list")
 
         div.input-group.input-group--2-column
-          label.input-label(for="remove-from-list") Remove winner from list
+          label.input-label(for="remove-from-list") 中獎後從名單移除
           label.input--switch
             input(type="checkbox" checked="true" id="remove-from-list")
             span.slider
 
         div.input-group.input-group--2-column
-          label.input-label(for="enable-sound") Enable sound effect
+          label.input-label(for="enable-sound") 開啟音效
           label.input--switch
             input(type="checkbox" checked="true" id="enable-sound")
             span.slider
       div.settings__panel__group
-        button#settings-save.solid-button.solid-button Save
-        button#settings-close.solid-button.solid-button--danger Discard and close
+        button#settings-save.solid-button.solid-button 儲存
+        button#settings-close.solid-button.solid-button--danger 取消並關閉
 

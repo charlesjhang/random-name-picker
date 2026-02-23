@@ -1,7 +1,7 @@
 {
-  "name": "Random Name Picker for Lucky Draw",
-  "short_name": "Random Name Picker",
-  "description": "Simple HTML5 random name picker for picking lucky draw winner using Web Animations API",
+  "name": "隨機抽獎工具",
+  "short_name": "抽獎工具",
+  "description": "簡單的 HTML5 隨機抽獎工具，使用 Web Animations 和 AudioContext API 進行抽獎。",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f20c49",

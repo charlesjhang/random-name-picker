@@ -27,6 +27,23 @@
     height: auto;
     display: block;
   }
+
+  &__custom-logo {
+    width: auto;
+    max-width: $slot-width;
+    height: auto;
+    max-height: 15rem;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+
+    @each $media-query, $factor in $scale-factors {
+      @media #{$media-query} {
+        max-width: $slot-width * $factor;
+        max-height: 15rem * $factor;
+      }
+    }
+  }
 }
 
 .control-group {
